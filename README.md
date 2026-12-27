@@ -1,5 +1,19 @@
 # DLSS5ForUE5
 
+## UE 5.9 Win64 build
+
+This branch adds an isolated installed-engine build for UE 5.9.0. Both Development Editor modules compiled against changelist 61469031 using the upstream 0.6.1 C++ source unchanged. Editor startup, shaders, packaged games, MRQ and Neural Rendering have not been tested on 5.9. The validation notes below describe upstream releases.
+
+Run from the checkout in Windows PowerShell or PowerShell 7 with the UE C++ toolchain installed. Set `$EngineRoot` to the UE 5.9 installation containing the Engine directory and choose a new output folder outside this checkout.
+
+```powershell
+.\Scripts\Build-UE59.ps1 -EngineRoot $EngineRoot -Output "$env:TEMP\DLSS5-UE59"
+```
+
+The script invokes UnrealBuildTool only and checks the engine build ID and both DLLs. With the editor closed, copy the generated `Plugins/DLSS5ForUE5` folder into the project's Plugins directory, omitting Intermediate and debug symbols. Avoid overwriting an existing plugin. Rebuild after engine updates.
+
+The separate NVIDIA runtime is excluded. Neural Rendering requires a licensed `Binaries/ThirdParty/Win64/nvngx_dlssnr.dll` inside the plugin. See [installation](docs/INSTALLATION.md) for prerequisites.
+
 [![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.5%E2%80%935.8-313131?style=flat-square&logo=unrealengine&logoColor=white)](docs/INSTALLATION.md)
 [![Windows Editor](https://img.shields.io/badge/Windows-Editor%20Win64-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/INSTALLATION.md)
 [![NVIDIA RTX](https://img.shields.io/badge/NVIDIA-RTX%20GPU-76B900?style=flat-square&logo=nvidia&logoColor=white)](#requirements)
